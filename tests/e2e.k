@@ -18,5 +18,15 @@ fn main() {
 
     // 03: alphanumeric project key
     assert(integration_jira::find_issue("P2P-100", 200, 0).ok);
+    // diagnostic coverage
+    assert(integration_jira::jira_diagnostic(0) == "ok");
+    assert(integration_jira::jira_diagnostic(1) == "invalid_jira_issue_key");
+    assert(integration_jira::jira_diagnostic(2) == "jira_issue_not_found");
+    assert(integration_jira::jira_diagnostic(3) == "jira_rate_limited");
+    assert(integration_jira::jira_diagnostic(99) == "unknown_jira_error");
+    assert(integration_jira::jira_diagnostic(-1) == "unknown_jira_error");
+    // edge coverage
+    let e5 = integration_jira::find_issue("KENSE-99", 500, 0);
+    assert(!e5.ok && e5.rc == 2);
     print("E2E OK");
 }
