@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_jira_core;
 import std;
 
 // Valid Jira key: [A-Z][A-Z0-9]{1,9}-[1-9][0-9]{0,7}

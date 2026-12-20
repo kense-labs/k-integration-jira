@@ -1,6 +1,6 @@
 namespace integration_jira;
 import std;
-import .internal.core;
+import .internal.integration_jira_core;
 
 struct JiraIssueResult {
     ok:              bool = false,
@@ -18,7 +18,7 @@ fn jira_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn find_issue(key: const u8[:], http_status: i64, retry_after: i64) -> JiraIssueResult {
-    if !core::valid_issue_key(key) {
+    if !integration_jira_core::valid_issue_key(key) {
         return JiraIssueResult { ok: false, rc: 1, .. };
     }
     if http_status == 429 {
