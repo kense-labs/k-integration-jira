@@ -1,6 +1,6 @@
 # k-integration-jira
 
-K0586 · 工单适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0586 · 工单适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Jira 工单检索适配：严格校验 PROJ-123 工单键语法、处理 200/404/429 响应及限流可重试秒数。
 
@@ -11,7 +11,7 @@ Jira 工单检索适配：严格校验 PROJ-123 工单键语法、处理 200/404
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_jira;`：
 
 ```sh
-k add kense-labs/k-integration-jira --version "^0.1.0"
+k add kense-labs/k-integration-jira --version "^0.1.1"
 k lock
 k audit
 ```

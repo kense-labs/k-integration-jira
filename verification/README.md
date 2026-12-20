@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e15a5074fe6d24659bcb63e32722e7ac59fa4403`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `88cdef89c9575760a15d3e37f3b472ee6302154c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Jira 工单检索适配：严格校验 PROJ-123 工单键语法、处理 200/404/429 响应及限流可重试秒数。
 - [独立判据及枚举](model.k) 生成 15 个观察值，期望为真的有 2 个，为假的有 13 个。
 - 输入边界为合法与非法工单键（大小写/数字/连字符）及 200/404/429 响应码组合。
-- 契约文件 SHA-256 为 `3f6a4e8b79c9791a4584e1cf8e0f588321bb9ae2680e632d0e68ab433884583b`。
+- 契约文件 SHA-256 为 `268537f3994cb3dfb36971b06dd61f6005020a8b882e61a50829886a1372589a`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `!core::valid_issue_key(key)` 改为 `core::valid_issue_key(key)` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `!integration_jira_core::valid_issue_key(key)` 改为 `integration_jira_core::valid_issue_key(key)` 后，第 0 号观察值出现反例。预期 1，实际 0，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
