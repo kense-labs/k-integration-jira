@@ -1,0 +1,8 @@
+{
+  "scope": "Jira 工单检索适配：严格校验 PROJ-123 工单键语法、处理 200/404/429 响应及限流可重试秒数。",
+  "domain": "合法与非法工单键（大小写/数字/连字符）及 200/404/429 响应码组合。",
+  "mutant": [
+    "!core::valid_issue_key(key)",
+    "core::valid_issue_key(key)"
+  ]
+}
