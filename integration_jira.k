@@ -9,7 +9,7 @@ struct JiraIssueResult {
     retry_after_sec: i64  = 0,
 }
 
-fn jira_diagnostic(rc: i64) -> const u8[:] {
+inline fn jira_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_jira_issue_key"; }
     if rc == 2 { return "jira_issue_not_found"; }
@@ -17,7 +17,7 @@ fn jira_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_jira_error";
 }
 
-fn find_issue(key: const u8[:], http_status: i64, retry_after: i64) -> JiraIssueResult {
+inline fn find_issue(key: const u8[:], http_status: i64, retry_after: i64) -> JiraIssueResult {
     if !integration_jira_core::valid_issue_key(key) {
         return JiraIssueResult { ok: false, rc: 1, .. };
     }

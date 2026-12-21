@@ -2,7 +2,7 @@ namespace integration_jira_core;
 import std;
 
 // Valid Jira key: [A-Z][A-Z0-9]{1,9}-[1-9][0-9]{0,7}
-fn valid_issue_key(k: const u8[:]) -> bool {
+inline fn valid_issue_key(k: const u8[:]) -> bool {
     var dash: i64 = -1;
     for i in k.len {
         if k[i] == 45 {
